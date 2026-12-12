@@ -1,0 +1,10 @@
+Python 3.12.3, OpenSSL 3.0.13 30 Jan 2024
+Mediana z 7 serii pomiarow, czas jednego skrotu
+
+    bajty    wlasna [us]   hashlib [us]   ile razy wolniej
+       11         179.18          0.516                347
+       64         358.70          0.563                637
+     1024        3080.43          1.343               2294
+    10240       29877.42          8.697               3435
+   102400      287510.72         81.860               3512
+  1048576     2983425.64        857.873               3478

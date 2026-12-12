@@ -1,0 +1,32 @@
+Odpowiedzi na pytania 1-4, na podstawie wyników programu wlasnosci.py
+(pełny wydruk: wyniki_wlasnosci.txt)
+
+1. Czy można skrócić tekst "dowolnej" długości?
+   Tak, w praktyce dowolnej. Skracaliśmy wejścia od 0 bajtów (pusty tekst) do 5 000 000 bajtów, w tym długości graniczne 55, 56, 63, 64 i 65. Wszystkie skróty są zgodne z hashlib.
+   Wiadomość jest dopełniana (bit 1, zera, 64-bitowa długość) do wielokrotności 512 bitów i przetwarzana blok po bloku.
+   Formalne ograniczenie: długość musi być mniejsza niż 2^64 bitów, bo tyle mieści pole długości w dopełnieniu. To około 2 miliony terabajtów, więc w praktyce nie ma znaczenia.
+
+2. Czy po zmianie 1 losowego bitu skrót "istotnie" różni się od wyjściowego?
+   Tak. W przykładzie "Ala ma kota" po zmianie jednego bitu skróty różniły się na 118 z 256 bitów.
+   W 10 000 prób (losowe wiadomości 1-200 bajtów, losowy bit):
+   średnio 127,89 bitu (49,96%), odchylenie standardowe 7,99, min 100, max 157.
+   To jest efekt lawinowy: zmienia się średnio połowa bitów skrótu. Dla dwóch niezależnych losowych ciągów 256-bitowych oczekiwalibyśmy średniej 128 i odchylenia 8, i tyle właśnie wychodzi.
+
+3. Czy dla dwóch różnych tekstów odległość Hamminga skrótów jest "duża"?
+   Tak, typowo około połowy bitów, także dla tekstów bardzo do siebie podobnych:
+   "kot" / "kos"                  -> 130
+   "abc" / "abd"                  -> 122
+   "Ala ma kota" / "Ala ma kota." -> 139
+   W 10 000 losowych par: średnio 128,05 bitu (50,02%), odchylenie standardowe 8,03, min 97, max 158.
+   Podobieństwo tekstów nie przekłada się więc na podobieństwo skrótów.
+
+4. Czy skrót ma zawsze tę samą długość?
+   Tak. Dla wszystkich testowanych wejść, od 0 do 5 000 000 bajtów, skrót miał 256 bitów (32 bajty, 64 znaki szesnastkowe). Wynika to z budowy algorytmu: wynikiem jest stan złożony z ośmiu słów 32-bitowych, niezależnie od liczby przetworzonych bloków.
+
+Uwaga: te testy sprawdzają zachowanie na próbkach. Nie dowodzą odporności na kolizje ani na znajdowanie przeciwobrazu (zgodnie z poleceniem tego nie sprawdzamy).
+
+Porównanie czasu (porownanie.py, wyniki w wyniki_porownanie.txt)
+   Dla krótkiej wiadomości (11 bajtów): nasza implementacja ok. 179 us, hashlib ok. 0,52 us, czyli ok. 350 razy wolniej.
+   Dla 1 MB: ok. 2,98 s wobec 0,86 ms, czyli ok. 3500 razy wolniej.
+   Powody: nasz kod jest wykonywany przez interpreter Pythona (każda operacja na liczbie to osobny obiekt, rotacje to wywołania funkcji), a hashlib korzysta ze skompilowanego kodu OpenSSL. Procesor testowy ma też sprzętowe instrukcje SHA (sha_ni), których OpenSSL może użyć.
+   Dla małych wejść różnica jest mniejsza, bo w czasie hashlib dużą część stanowi stały koszt samego wywołania.
