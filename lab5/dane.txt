@@ -1,0 +1,2 @@
+Wprowadzenie do cyberbezpieczeństwa - laboratorium 5.
+Przykładowe dane do szyfrowania, skrótu i podpisu: zażółć gęślą jaźń.
