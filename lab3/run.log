@@ -1,0 +1,65 @@
+limit na probe: 30s, prob na rozmiar: 3
+ 32 bit  dzielenie_probne   #1  OK              iter=16686       czas=0.0012s
+ 32 bit  dzielenie_probne   #2  OK              iter=19686       czas=0.0014s
+ 32 bit  dzielenie_probne   #3  OK              iter=17212       czas=0.0012s
+ 32 bit  rho_Pollarda       #1  OK              iter=254         czas=0.0001s
+ 32 bit  rho_Pollarda       #2  OK              iter=510         czas=0.0001s
+ 32 bit  rho_Pollarda       #3  OK              iter=1032        czas=0.0002s
+ 40 bit  dzielenie_probne   #1  OK              iter=301028      czas=0.0206s
+ 40 bit  dzielenie_probne   #2  OK              iter=294356      czas=0.0218s
+ 40 bit  dzielenie_probne   #3  OK              iter=326032      czas=0.0223s
+ 40 bit  rho_Pollarda       #1  OK              iter=2091        czas=0.0004s
+ 40 bit  rho_Pollarda       #2  OK              iter=2076        czas=0.0004s
+ 40 bit  rho_Pollarda       #3  OK              iter=1022        czas=0.0002s
+ 48 bit  dzielenie_probne   #1  OK              iter=4211822     czas=0.2904s
+ 48 bit  dzielenie_probne   #2  OK              iter=5359222     czas=0.3785s
+ 48 bit  dzielenie_probne   #3  OK              iter=4767270     czas=0.3460s
+ 48 bit  rho_Pollarda       #1  OK              iter=1790        czas=0.0004s
+ 48 bit  rho_Pollarda       #2  OK              iter=6654        czas=0.0011s
+ 48 bit  rho_Pollarda       #3  OK              iter=3326        czas=0.0006s
+ 56 bit  dzielenie_probne   #1  OK              iter=67848164    czas=5.2415s
+ 56 bit  dzielenie_probne   #2  OK              iter=72305150    czas=5.5802s
+ 56 bit  dzielenie_probne   #3  OK              iter=74178530    czas=5.4335s
+ 56 bit  rho_Pollarda       #1  OK              iter=50430       czas=0.0092s
+ 56 bit  rho_Pollarda       #2  OK              iter=3838        czas=0.0009s
+ 56 bit  rho_Pollarda       #3  OK              iter=6398        czas=0.0011s
+ 64 bit  dzielenie_probne   #1  TIMEOUT>30s     iter=381714432   czas=-
+ 64 bit  dzielenie_probne   #2  TIMEOUT>30s     iter=381698048   czas=-
+ 64 bit  dzielenie_probne   #3  TIMEOUT>30s     iter=381632512   czas=-
+ 64 bit  rho_Pollarda       #1  OK              iter=62206       czas=0.0136s
+ 64 bit  rho_Pollarda       #2  OK              iter=49918       czas=0.0102s
+ 64 bit  rho_Pollarda       #3  OK              iter=29950       czas=0.0069s
+ 72 bit  rho_Pollarda       #1  OK              iter=200958      czas=0.0424s
+ 72 bit  rho_Pollarda       #2  OK              iter=250366      czas=0.0593s
+ 72 bit  rho_Pollarda       #3  OK              iter=455422      czas=0.1031s
+ 80 bit  rho_Pollarda       #1  OK              iter=1001214     czas=0.2300s
+ 80 bit  rho_Pollarda       #2  OK              iter=410366      czas=0.0851s
+ 80 bit  rho_Pollarda       #3  OK              iter=1009918     czas=0.2400s
+ 88 bit  rho_Pollarda       #1  OK              iter=3211262     czas=0.6713s
+ 88 bit  rho_Pollarda       #2  OK              iter=3908862     czas=0.8713s
+ 88 bit  rho_Pollarda       #3  OK              iter=12600318    czas=2.5989s
+ 96 bit  rho_Pollarda       #1  OK              iter=50605310    czas=12.5962s
+ 96 bit  rho_Pollarda       #2  OK              iter=25976830    czas=6.6290s
+ 96 bit  rho_Pollarda       #3  OK              iter=26142974    czas=6.8734s
+112 bit  rho_Pollarda       #1  TIMEOUT>30s     iter=112696318   czas=-
+112 bit  rho_Pollarda       #2  TIMEOUT>30s     iter=115543806   czas=-
+112 bit  rho_Pollarda       #3  TIMEOUT>30s     iter=112216318   czas=-
+
+Metoda efektywniejsza: rho_Pollarda (dane: 9 rozmiarow, 32-96 bit)
+Do dopasowania uzyto rozmiarow (czas >= 1 ms): [56, 64, 72, 80, 88, 96]
+
+model                        parametry                          R2(ln t)    R2(t) RMSE(ln t)
+liniowa  t=a*b+c             [ 0.0132 -0.7332]                    0.6174  -0.1326    1.6539
+potegowa t=a*b^k             [1.8294e-28 1.4338e+01]              0.9718   0.7506    0.4493
+wykladnicza t=a*exp(k*b)     [5.0232e-08 1.9468e-01]              0.9896   0.9241    0.2728
+logarytmiczna t=a*ln(b)+c    [ 0.8801 -3.5394]                    0.5860  -0.1476    1.7205
+
+Najlepszy model (najwyzszy R2 w skali ln t): wykladnicza t=a*exp(k*b)
+
+Ekstrapolacja (czas lamania metoda rho Pollarda w tej implementacji Pythona):
+    96 bit:  liniowa=0.53 s  potegowa=4.84 s  wykladnicza=6.57 s  logarytmiczna=0.478 s
+   128 bit:  liniowa=0.951 s  potegowa=4.99 min  wykladnicza=55.6 min  logarytmiczna=0.731 s
+   256 bit:  liniowa=2.63 s  potegowa=71.8 dni  wykladnicza=7.02e+06 lat  logarytmiczna=1.34 s
+  2048 bit:  liniowa=26.2 s  potegowa=1.75e+12 lat  wykladnicza=2.29e+158 lat  logarytmiczna=3.17 s
+  3072 bit:  liniowa=39.7 s  potegowa=5.85e+14 lat  wykladnicza=8.66e+244 lat  logarytmiczna=3.53 s
+  4096 bit:  liniowa=53.1 s  potegowa=3.62e+16 lat  wykladnicza=~inf  logarytmiczna=3.78 s

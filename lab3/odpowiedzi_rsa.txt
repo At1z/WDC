@@ -1,0 +1,22 @@
+Odpowiedzi na pytania, na podstawie wyników demo (demo_questions.py)
+
+1. Dlaczego e = 65537?
+   - To 2^16+1, czyli w zapisie binarnym ma tylko dwa bity ustawione. Potęgowanie wymaga więc ok. 17 mnożeń, więc szyfrowanie jest szybkie.
+   - Jest liczbą pierwszą, więc prawie zawsze gcd(e, phi) = 1. W demo wyszło 1.
+   - Jest bezpieczniejsze niż e = 3, bo przy małym e istnieją ataki, np. Håstada przy wysyłaniu tej samej wiadomości do kilku odbiorców.
+
+2. m >= n:
+   Szyfrowanie liczy m^e mod n, więc wynik zależy tylko od m mod n.
+   - Dla m = n dostałem c = 0, a odszyfrowanie dało 0.
+   - Dla m = n+5 odszyfrowanie dało 5.
+   - Dla m = n+123456 odszyfrowanie dało 123456.
+   Wszystkie trzy odszyfrowania są niezgodne z oryginałem. Różne wiadomości (m, m+n, ...) dają ten sam szyfrogram, więc szyfrowanie nie jest różnowartościowe i nie da się odzyskać m. Dlatego musi być m < n. W naszym kodowaniu m < 2^70, a n ma 2048 bitów, więc warunek zawsze zachodzi.
+
+3. Dlaczego identyczne bloki dają takie same szyfrogramy?
+   RSA bez paddingu jest deterministyczne: c = m^e mod n, a klucz jest stały. Demo potwierdza, że dwa razy ten sam blok daje c1 == c2. Atakujący widzi powtórzenia, może zgadywać wiadomość (np. sprawdzać kandydatów, szyfrując je kluczem publicznym) i wnioskować o strukturze tekstu.
+
+4. Padding (OAEP):
+   Przed szyfrowaniem do wiadomości dodaje się losowe dane (ziarno) i miesza całość funkcją skrótu (MGF), a potem szyfruje wynik.
+   - Szyfrowanie staje się losowe: ten sam blok daje za każdym razem inny szyfrogram.
+   - Zapobiega to atakom słownikowym i atakom na małe lub przewidywalne m.
+   - Przy deszyfrowaniu padding da się jednoznacznie usunąć, a niepoprawny szyfrogram zostaje odrzucony.
